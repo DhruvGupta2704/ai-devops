@@ -1,0 +1,94 @@
+{
+  "scan_timestamp": "2026-04-29T13:38:52.057294",
+  "model": "qwen2.5-coder:0.5b",
+  "repo": "/Users/dhruv/Desktop/ai-devops/sample-python-repo",
+  "files_scanned": 3,
+  "results": [
+    {
+      "file": "app.py",
+      "issues": [
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL",
+          "category": "SQL Injection",
+          "line_range": "23-26",
+          "description": "Insecure SQL query concatenation in '/login' route.",
+          "recommendation": "Use parameterized queries to prevent SQL injection."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL",
+          "category": "SQL Injection",
+          "line_range": "23-26",
+          "description": "Insecure SQL query concatenation in '/user/<username>' route.",
+          "recommendation": "Use parameterized queries to prevent SQL injection."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL",
+          "category": "SQL Injection",
+          "line_range": "23-26",
+          "description": "Insecure SQL query concatenation in '/data' route.",
+          "recommendation": "Use parameterized queries to prevent SQL injection."
+        },
+        {
+          "id": "SAST-001",
+          "severity": "CRITICAL",
+          "category": "SQL Injection",
+          "line_range": "23-26",
+          "description": "Insecure SQL query concatenation in '/admin/delete' route.",
+          "recommendation": "Use parameterized queries to prevent SQL injection."
+        }
+      ],
+      "summary": {
+        "total_issues": 5,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    {
+      "file": "database/db_handler.py",
+      "issues": [
+        {
+          "id": "SAST-PARSE-ERR",
+          "severity": "INFO",
+          "category": "Parse Error",
+          "line_range": "N/A",
+          "description": "LLM response could not be parsed as JSON.",
+          "recommendation": "Review raw output in sast_report.json under raw_responses.",
+          "_raw": "```json\n{\n  \"file\": \"database/db_handler.py\",\n  \"issues\": [\n    {\n      \"id\": \"SAST-001\",\n      \"severity\": \"CRITICAL|HIGH|MEDIUM|LOW|INFO\",\n      \"category\": \"SQL Injection\",\n      \"line_range\": \"23-24\",\n      \"description\": \"Direct string formatting in SQL query, which can lead to injection if user input is not properly sanitized.\",\n      \"recommendation\": \"Use parameterized queries or prepared statements to prevent SQL injection.\",\n      \"code\": \"result = execute_query(f'SELECT * FROM users W"
+        }
+      ],
+      "summary": {
+        "total_issues": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    },
+    {
+      "file": "utils/auth.py",
+      "issues": [
+        {
+          "id": "SAST-PARSE-ERR",
+          "severity": "INFO",
+          "category": "Parse Error",
+          "line_range": "N/A",
+          "description": "LLM response could not be parsed as JSON.",
+          "recommendation": "Review raw output in sast_report.json under raw_responses.",
+          "_raw": "```json\n{\n  \"file\": \"utils/auth.py\",\n  \"issues\": [\n    {\n      \"id\": \"SAST-001\",\n      \"severity\": \"CRITICAL|HIGH|MEDIUM|LOW|INFO\",\n      \"category\": \"Insecure Deserialization\",\n      \"line_range\": \"23-26\",\n      \"description\": \"The `base64.b64decode` function is not secure for decoding base64-encoded strings.\",\n      \"recommendation\": \"Use a safer method to decode the token, such as using `json.loads` or `pickle.loads`.\",\n      \"code\": \"return json.loads(token)\"\n    },\n    {\n      \"id\": \"SAST-0"
+        }
+      ],
+      "summary": {
+        "total_issues": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      }
+    }
+  ]
+}
